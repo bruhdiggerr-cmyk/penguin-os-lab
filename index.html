@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <meta name="description" content="A browser-based Linux workspace with a terminal demo and x86 ISO emulator.">
+  <title>Penguin OS Lab</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="m18.4 5.6-4.6 4.6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 9h6v6H9zM9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 1m-16 10 2 1a7 7 0 0 0 12.4-3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6m-6 4h6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <img class="brand-penguin" src="assets/tux.png" alt="Linux penguin">
+        <div class="brand-copy">
+          <div class="brand-name">PENGUIN<span>LAB</span></div>
+          <div class="brand-subtitle">BROWSER WORKSPACE</div>
+        </div>
+      </div>
+
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="terminal" type="button"><svg><use href="#i-terminal"/></svg><span>Terminal</span><span class="nav-hint">01</span></button>
+        <button class="nav-item" data-page="boot" type="button"><svg><use href="#i-disc"/></svg><span>Boot ISO</span><span class="nav-hint">02</span></button>
+        <button class="nav-item" data-page="files" type="button"><svg><use href="#i-folder"/></svg><span>Files</span><span class="nav-hint">03</span></button>
+        <button class="nav-item" data-page="system" type="button"><svg><use href="#i-cpu"/></svg><span>System</span><span class="nav-hint">04</span></button>
+      </nav>
+
+      <div class="sidebar-rule"></div>
+      <div class="nav-caption">PREFERENCES</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="settings" type="button"><svg><use href="#i-sliders"/></svg><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="engine-mark"><span class="engine-dot"></span><span>LOCAL SESSION</span></div>
+        <div class="sidebar-version">WEB BUILD <span>1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb-root">PENGUIN LAB</div>
+          <svg class="crumb-chevron"><use href="#i-chevron"/></svg>
+          <h1 id="page-title">Terminal</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="connection-dot"></span>
+          <span class="topbar-status" id="topbar-status">SHELL DEMO</span>
+          <span class="topbar-divider"></span>
+          <span class="topbar-time" id="clock">--:--</span>
+        </div>
+      </header>
+
+      <section class="page-view active" id="page-terminal" aria-label="Terminal">
+        <div class="terminal-toolbar">
+          <div class="terminal-tab"><span class="tab-led"></span> bash <span class="tab-muted">— demo shell</span></div>
+          <div class="toolbar-actions"><button class="quiet-button" id="clear-terminal" type="button">Clear</button><button class="quiet-button" id="focus-terminal" type="button">Focus input</button></div>
+        </div>
+        <div id="term" class="terminal-body">
+          <div id="out"></div>
+          <div id="prompt-line"><span id="prompt">$ </span><input id="input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus aria-label="Terminal command"></div>
+        </div>
+        <div class="terminal-footer"><span>SIMULATED SHELL · SESSION FILES ARE TEMPORARY</span><span>TYPE <kbd>help</kbd> FOR COMMANDS</span></div>
+      </section>
+
+      <section class="page-view" id="page-boot" aria-label="Boot an ISO">
+        <div class="page-heading">
+          <div><div class="eyebrow">VIRTUAL MACHINE</div><h2>Boot an operating system</h2><p>Choose a local ISO image and run it inside this browser window.</p></div>
+          <div class="vm-state-pill" id="vm-state-pill"><span class="state-dot"></span><span id="vm-state-label">VM OFFLINE</span></div>
+        </div>
+        <div class="boot-layout">
+          <div class="boot-main-column">
+            <div class="panel upload-panel">
+              <div class="panel-heading"><div><div class="panel-kicker">BOOT MEDIA</div><h3>ISO image</h3></div><span class="panel-index">01 / MEDIA</span></div>
+              <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose an ISO file">
+                <div class="upload-icon"><svg><use href="#i-upload"/></svg></div>
+                <div class="drop-title">Drop an ISO file here</div>
+                <div class="drop-subtitle">or choose a file from your device</div>
+                <button class="outline-button" id="choose-iso" type="button">Browse files</button>
+                <input id="iso-input" type="file" accept=".iso,application/x-iso9660-image,application/octet-stream" hidden>
+              </div>
+              <div class="selected-file" id="selected-file" hidden>
+                <div class="file-disc"><svg><use href="#i-disc"/></svg></div>
+                <div class="selected-file-info"><strong id="iso-name">No image selected</strong><span id="iso-size">—</span></div>
+                <button class="icon-button" id="remove-iso" type="button" aria-label="Remove selected ISO">×</button>
+              </div>
+              <div class="boot-controls">
+                <label class="memory-label" for="memory-size">Guest RAM</label>
+                <select id="memory-size" class="select-control"><option value="128">128 MB</option><option value="256" selected>256 MB</option><option value="512">512 MB</option></select>
+                <div class="control-spacer"></div>
+                <button class="primary-button" id="start-vm" type="button" disabled><svg><use href="#i-play"/></svg> Start machine</button>
+              </div>
+              <div class="boot-progress" id="boot-progress" hidden><div class="progress-track"><span id="progress-fill"></span></div><span id="progress-label">Reading image…</span></div>
+              <div class="status-message" id="boot-message" role="status">No ISO selected. Your file stays on your device and is read locally by the browser.</div>
+            </div>
+
+            <div class="panel emulator-panel">
+              <div class="panel-heading emulator-heading"><div><div class="panel-kicker">DISPLAY OUTPUT</div><h3>Virtual machine</h3></div><div class="emulator-controls"><button class="small-control" id="pause-vm" type="button" disabled>Pause</button><button class="small-control" id="restart-vm" type="button" disabled><svg><use href="#i-refresh"/></svg> Restart</button><button class="small-control stop-control" id="stop-vm" type="button" disabled><svg><use href="#i-stop"/></svg> Stop</button></div></div>
+              <div class="vm-screen-wrap">
+                <div class="vm-placeholder" id="vm-placeholder"><div class="vm-placeholder-mark"><svg><use href="#i-disc"/></svg></div><div class="vm-placeholder-title">Machine is powered off</div><div class="vm-placeholder-copy">Select an ISO above, then start the virtual machine.</div></div>
+                <div id="vm-screen" class="vm-screen" aria-label="Emulated computer screen"><div class="vm-text-screen"></div><canvas style="display:none"></canvas></div>
+              </div>
+              <div class="emulator-bottomline"><span id="emulator-detail">NO VIRTUAL MACHINE RUNNING</span><span>KEYBOARD INPUT · CLICK DISPLAY TO FOCUS</span></div>
+            </div>
+          </div>
+
+          <aside class="boot-side-column">
+            <div class="panel info-panel">
+              <div class="panel-kicker">COMPATIBILITY</div>
+              <h3>Before you boot</h3>
+              <ul class="compat-list">
+                <li><span class="compat-mark good"><svg><use href="#i-check"/></svg></span><span>Many older 32-bit x86 systems are supported.</span></li>
+                <li><span class="compat-mark warn">!</span><span>64-bit guest CPUs are not supported by this emulator.</span></li>
+                <li><span class="compat-mark warn">!</span><span>Large images use browser memory and may run slowly.</span></li>
+                <li><span class="compat-mark"><svg><use href="#i-info"/></svg></span><span>Some 32-bit ISOs can still be incompatible.</span></li>
+              </ul>
+            </div>
+            <div class="panel info-panel technical-panel">
+              <div class="panel-kicker">EMULATION ENGINE</div>
+              <h3>v86 · x86 in WebAssembly</h3>
+              <p>The emulator engine and BIOS files load from the upstream v86 project when you start a machine. The ISO itself is not uploaded to a server.</p>
+              <a href="https://github.com/copy/v86" target="_blank" rel="noreferrer">Project details <span>↗</span></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-files" aria-label="File browser">
+        <div class="page-heading">
+          <div><div class="eyebrow">WORKSPACE STORAGE</div><h2>File browser</h2><p>Browse a folder you choose from your device, or the terminal demo workspace.</p></div>
+          <div class="vm-state-pill neutral-pill"><span class="state-dot"></span> SESSION FILESYSTEM</div>
+        </div>
+        <div class="files-layout panel">
+          <div class="files-toolbar"><div class="path-breadcrumb" id="file-path"><button type="button" data-path="/">/</button></div><div class="files-toolbar-actions"><button class="small-control" id="open-folder" type="button">Open folder</button><button class="small-control" id="demo-files" type="button">Demo files</button><input id="folder-input" type="file" webkitdirectory directory multiple hidden><button class="small-control" id="file-up" type="button"><svg><use href="#i-up"/></svg> Up</button><button class="small-control" id="file-refresh" type="button"><svg><use href="#i-refresh"/></svg> Refresh</button></div></div>
+          <div class="files-content">
+            <div class="file-list-wrap"><div class="file-list-heading"><span>NAME</span><span>TYPE</span><span>SIZE</span></div><div class="file-list" id="file-list"></div></div>
+            <aside class="file-details" id="file-details"><div class="details-empty-icon"><svg><use href="#i-file"/></svg></div><h3>No item selected</h3><p>Select a file or folder to view its details. File contents and source code are not displayed here.</p></aside>
+          </div>
+          <div class="files-footer"><span id="file-count">0 ITEMS</span><span>READ-ONLY VIEW · TERMINAL DEMO FILESYSTEM</span></div>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-system" aria-label="System information">
+        <div class="page-heading"><div><div class="eyebrow">ENVIRONMENT</div><h2>System overview</h2><p>What is running in this browser session.</p></div></div>
+        <div class="system-grid">
+          <div class="panel system-card"><div class="system-card-icon"><svg><use href="#i-terminal"/></svg></div><div class="system-card-label">SHELL</div><h3>Browser Bash Demo</h3><p>A lightweight command simulator based on the supplied page. It is not a full Linux kernel.</p><span class="system-tag">AVAILABLE</span></div>
+          <div class="panel system-card"><div class="system-card-icon"><svg><use href="#i-disc"/></svg></div><div class="system-card-label">VIRTUAL MACHINE</div><h3>v86 x86 Emulator</h3><p>Boot compatible local ISO files in a WebAssembly-powered virtual PC.</p><span class="system-tag" id="system-vm-status">OFFLINE</span></div>
+          <div class="panel system-card"><div class="system-card-icon"><svg><use href="#i-folder"/></svg></div><div class="system-card-label">FILESYSTEM</div><h3>Temporary workspace</h3><p>Files created in the shell demo are held in page memory and reset on reload.</p><span class="system-tag">SESSION ONLY</span></div>
+          <div class="panel system-card"><div class="system-card-icon"><svg><use href="#i-cpu"/></svg></div><div class="system-card-label">HOST BROWSER</div><h3 id="browser-name">Detecting browser…</h3><p id="browser-platform">Browser and platform details appear here.</p><span class="system-tag">CLIENT SIDE</span></div>
+        </div>
+        <div class="panel system-note"><div class="note-mark"><svg><use href="#i-info"/></svg></div><div><h3>About this workspace</h3><p>The terminal demo and the emulated PC are separate environments. The file browser only shows the demo filesystem; it does not expose the files inside a booted guest operating system.</p></div></div>
+      </section>
+
+      <section class="page-view" id="page-settings" aria-label="Settings">
+        <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><p>Adjust the workspace display.</p></div></div>
+        <div class="settings-panel panel">
+          <div class="settings-row"><div><h3>Terminal text size</h3><p>Increase the command-line font for easier reading.</p></div><select id="terminal-size" class="select-control"><option value="13">Small</option><option value="14" selected>Default</option><option value="16">Large</option><option value="18">Extra large</option></select></div>
+          <div class="settings-row"><div><h3>Reduce motion</h3><p>Remove interface transitions and animated feedback.</p></div><label class="switch"><input id="reduce-motion" type="checkbox"><span class="switch-track"></span></label></div>
+          <div class="settings-row"><div><h3>Compact sidebar</h3><p>Use a narrower navigation rail.</p></div><label class="switch"><input id="compact-sidebar" type="checkbox"><span class="switch-track"></span></label></div>
+          <div class="settings-footnote">Preferences apply to this browser tab only.</div>
+        </div>
+      </section>
+
+      <div class="credit">made by shluxoz</div>
+    </main>
+  </div>
+
+  <script src="js/terminal.js"></script>
+  <script src="js/emulator.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
